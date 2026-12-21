@@ -42,6 +42,15 @@ jobs:
     runs-on: ubuntu-latest
     if: inputs.include_amd_build
     steps:
+      # Since the Dec 2026 ubuntu-latest image, pulling the Horizon base image and
+      # building on top of it runs the runner out of disk. Remove preinstalled
+      # toolchains the build never uses.
+      - name: Free Disk Space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
       # https://github.com/actions/checkout
       - uses: actions/checkout@v6
       # Access to the toolbelt repo scripts
